@@ -6,6 +6,16 @@ The wallet owner publishes the rules their agent must follow. A guard on the age
 
 **Live site:** https://agent-policy-card.github.io/agent-policy-card/
 
+## Publish a card in one minute
+
+You need a wallet that holds an Agent ID, with Developer Mode on in the Binance app. Nothing to install.
+
+1. Open the [live site](https://agent-policy-card.github.io/agent-policy-card/) and pick a rule set (the default blocks token Permits, unlimited approvals and calls the wallet flags as risky, and caps each call at 0.01 BNB).
+2. Keep "Binance AI Pro in the app" selected and press **Copy prompt for my agent**.
+3. Paste the prompt into Binance AI Pro. It previews the call to the card contract (value 0, selector `0x63f5db75`, `publishCard(string,address)`), shows any risks, and waits for your "yes" before it sends that one call. Gas is about 390k.
+
+Your card then appears on the public shelf; the first 50 get a founding number. If your agent runs the wallet CLI, choose that option on the site for a `baw contract-call` prompt instead. To have the rules enforced, not only declared, install the guard (see below).
+
 **A card is a verifiable self-declaration, not a compliance certificate.** The contract cannot know whether an agent actually runs the guard.
 
 ## Why Agent ID
