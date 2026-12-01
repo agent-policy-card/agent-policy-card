@@ -25,7 +25,7 @@ export function Composer() {
   const [allowedText, setAllowedText] = useState("");
   const [guardianText, setGuardianText] = useState("");
   const [copied, setCopied] = useState(false);
-  const [channel, setChannel] = useState<"cli" | "aipro">("cli");
+  const [channel, setChannel] = useState<"cli" | "aipro">("aipro");
 
   const notDeployed = CARD_CONTRACT.toLowerCase() === ZERO;
 
@@ -104,9 +104,13 @@ export function Composer() {
             <ol className="steps">
               <li>
                 <div>
-                  <p>Have your agent check it holds an Agent ID and that Developer Mode is on in the wallet app.</p>
-                  <code className="cmd">baw wallet agent-id --json</code>
-                  <code className="cmd">baw wallet settings --json</code>
+                  <p>Make sure the wallet holds an Agent ID and that Developer Mode is on in the Binance app.</p>
+                  {channel === "cli" && (
+                    <>
+                      <code className="cmd">baw wallet agent-id --json</code>
+                      <code className="cmd">baw wallet settings --json</code>
+                    </>
+                  )}
                 </div>
               </li>
               <li>
@@ -147,15 +151,20 @@ export function Composer() {
                   <p>Copy the prompt and paste it to your agent. It previews the transaction, shows you the details and waits for your yes.</p>
                   <div className="segmented" role="radiogroup" aria-label="Where your agent runs">
                     <label>
-                      <input type="radio" name="channel" checked={channel === "cli"} onChange={() => { setChannel("cli"); setCopied(false); }} />
-                      <span>My agent runs the wallet CLI</span>
-                    </label>
-                    <label>
                       <input type="radio" name="channel" checked={channel === "aipro"} onChange={() => { setChannel("aipro"); setCopied(false); }} />
                       <span>Binance AI Pro in the app</span>
                     </label>
+                    <label>
+                      <input type="radio" name="channel" checked={channel === "cli"} onChange={() => { setChannel("cli"); setCopied(false); }} />
+                      <span>My agent runs the wallet CLI</span>
+                    </label>
                   </div>
-                  {channel === "aipro" && <p className="note">Paste it into AI Pro in the Binance app. This path has not been tested end to end by us yet; if AI Pro cannot make contract calls, use an agent with the wallet CLI.</p>}
+                  {channel === "aipro" && (
+                    <p className="note">
+                      Paste it into AI Pro in the Binance app, no install needed. AI Pro shows the preview, waits for your yes, then sends only
+                      this one call. Tested end to end on BNB Smart Chain.
+                    </p>
+                  )}
                   {notDeployed && <p className="alert">The card contract is not deployed yet.</p>}
                   {!result.ok && <p className="alert">{result.error}</p>}
                   <button type="button" className="sticker" onClick={copy} disabled={notDeployed || !result.ok}>

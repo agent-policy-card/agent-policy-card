@@ -69,6 +69,7 @@ describe("buildAiProPrompt", () => {
     expect(p).toContain(cd);
     expect(p).toContain("value 0");
     expect(p).toContain('wait for my explicit "yes"');
+    expect(p).toContain("0x63f5db75 is publishCard(string,address)");
     expect(p).not.toContain("baw ");
     expect(p).not.toContain("execute --requestId");
   });

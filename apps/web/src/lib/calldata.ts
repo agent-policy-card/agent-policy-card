@@ -41,6 +41,7 @@ export function buildAiProPrompt(cardContract: string, calldata: Hex): string {
     "Publish my Agent Policy Card from my Agentic Wallet on BNB Smart Chain (chain id 56).",
     `Make one contract call to ${cardContract} with value 0 and this input data:`,
     calldata,
+    "The function selector 0x63f5db75 is publishCard(string,address); the contract source is verified on BscScan.",
     'First show me the preview: the contract, the parsed transaction and any risks. Then wait for my explicit "yes" before you send it. Do not approve any token and do not send any other transaction.',
   ].join("\n");
 }
